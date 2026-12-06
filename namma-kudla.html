@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Namma Kudla – Mangaluru Travel Guide</title>
+<style>
+:root{--bg:#e8f2ef;--card:#fbfdfc;--ink:#0b3a46;--mute:#4d6f77;--sea:#0e5566;--sun:#f0a020;--line:#b9d3cf;--chip:#d3e6e2;--gb:#fff3d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07252d;--card:#0c3540;--ink:#e3f2ef;--mute:#9cc0c3;--sea:#58b9c6;--sun:#f5b73f;--line:#1c5260;--chip:#12424e;--gb:#3a3012}}
+:root[data-theme="dark"]{--bg:#07252d;--card:#0c3540;--ink:#e3f2ef;--mute:#9cc0c3;--sea:#58b9c6;--sun:#f5b73f;--line:#1c5260;--chip:#12424e;--gb:#3a3012}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 8px}
+h1{font-size:clamp(3.2rem,15vw,7rem);line-height:.9;margin:0;font-weight:400;letter-spacing:-.03em}
+h1 small{display:block;font-size:.22em;letter-spacing:0;color:var(--mute);margin-top:14px;font-style:italic}
+.tag{max-width:46ch;color:var(--mute);margin:16px 0 0}
+.wave{display:block;width:100%;height:46px;margin-top:22px}
+.tide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:8px 0 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,input,select{font:inherit;color:inherit}
+.row button,.cats button{border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
+.tools input{flex:1 1 220px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.count{color:var(--mute);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;padding-bottom:40px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+article.dim{opacity:.38}
+article.best{outline:3px solid var(--sun)}
+.ph{height:104px;position:relative;background:var(--chip)}
+.ph svg,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+h2{margin:0;font-size:1.25rem;font-weight:400;line-height:1.2}
+.area{color:var(--mute);font-size:.88rem;margin:0}
+.g{align-self:flex-start;background:var(--gb);border:1px solid var(--sun);border-radius:8px;padding:2px 9px;font-size:.88rem}
+.g b{font-weight:700}
+dl{margin:2px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.92rem}
+dt{color:var(--mute)}dd{margin:0}
+.note{font-size:.92rem;margin:0}
+.lk{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;padding-top:6px}
+a{color:var(--sea)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.wv{animation:dr 9s linear infinite}@keyframes dr{to{transform:translateX(-60px)}}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Namma Kudla<small>Mangaluru, where the Netravati meets the Arabian Sea</small></h1>
+<p class="tag">Beaches, temples, churches, mosques, museums, viewpoints and markets in and around the city. Every place appears once.</p>
+<svg class="wave" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><g class="wv"><path d="M0 22 Q30 2 60 22 T120 22 T180 22 T240 22 T300 22 T360 22 T420 22 T480 22 T540 22 T600 22 T660 22 V46 H0Z" fill="var(--sea)" opacity=".85"/></g></svg>
+</header>
+<section class="tide"><b>When are you heading out?</b><div class="row" id="slots"></div></section>
+<div class="tools"><input id="q" type="search" placeholder="Search a place or area" aria-label="Search places"><select id="so" aria-label="Sort"><option value="">Sort: guide order</option><option value="r">Sort: top Google rating</option><option value="n">Sort: most reviewed</option></select></div>
+<div class="cats" id="cats"></div>
+<p class="count" id="count"></p>
+<main class="grid" id="grid"></main>
+<footer>Ratings and review counts are Google Maps data, captured in December 2026 and shown as a snapshot. Hours come from the same source. Entry fees marked “Verify” were not available, so check before you go. Outskirts means the wider Mangaluru coast, outside the city centre.</footer>
+</div>
+<script>
+const CN={B:"Beaches",T:"Temples",C:"Churches",M:"Mosques",H:"Heritage & museums",P:"Parks",V:"Viewpoints",F:"Fun & markets"};
+const FREE={B:"Free (activities extra)",T:"Free",C:"Free",M:"Free",H:"Verify",P:"Verify",V:"Free",F:"Free to walk (tickets for rides)"};
+const BEST={B:"s",T:"m",C:"m",M:"m",H:"a",P:"a",V:"s",F:"a"};
+// Name|Cat|Area|Hours|Price|Rating|Reviews|GoogleCID|Note
+const D=`Panambur Beach|B|Panambur|Check Google|Sea walk bridge ₹150 (reported)|4.4|4562|10138285092435387565|Jet ski, boating, parasailing, camel and horse rides.
+Tannirbhavi Beach|B|Bengre|7 AM–7 PM|₹20 adults, ₹10 under 13 at the Blue Flag Eco Beach (reported)|4.4|13907|10174926468949695017|Lifeguards, sunsets and a ferry ride to reach it.
+Bengre Beach|B|Bengre|Open all day|Free|4.3|1469|3296031692406126111|Quiet peninsula where river meets sea. Wear shoes for the rocks.
+Hosabettu Beach|B|Hosabettu (outskirts)|Open 24 hours|Free|4.6|1601|7909077588994903466|Clean white sand with natural pools for kids.
+Chithrapura Beach|B|New Mangalore (outskirts)|Check Google|Free|4.5|628|8994966119758266762|Calm, uncrowded and good for a swim.
+Ullal Beach|B|Ullal|Check Google|Free|4.2|1407|11604801724232199295|Palms, fort ruins and old temples nearby.
+Surathkal Lighthouse Beach|B|Surathkal (outskirts)|Open 24 hours|Free|4.6|2779|8190577181219816698|Lighthouse on the rocks, sea-facing temple and sunset views.
+Someshwar Beach|B|Ullal side||Free||0||Rocky beach beside the Someshwara Temple.
+Sasihithlu Beach|B|Sasihithlu (outskirts)||Free||0||Where the Shambhavi river meets the sea.
+Kadri Manjunatha Temple|T|Kadri|5:30 AM–1 PM, 4–8 PM||4.8|15931|16383257267966808840|10th–11th century temple known for its bronze statues.
+Mangaladevi Temple|T|Bolar|6 AM–1 PM, 4–8:30 PM||4.8|15665|9999433322423186668|The temple that gave the city its name.
+Kudroli Gokarnanatha Temple|T|Kudroli|6 AM–2 PM, 4:30–9 PM||4.8|6210|1501663441235504310|Famous for the Mangaluru Dasara celebrations.
+Sharavu Mahaganapathi Temple|T|Hampankatta|6 AM–12:45 PM, 4:30–8:30 PM||4.8|2725|16691066050937624059|Old Ganesha temple in the city centre. Phone +91 824 244 0328.
+Sri Venkataramana Temple|T|Car Street|6 AM–1 PM, 6–9 PM||4.8|2063|12138559055299376245|Carved wood and the Kodial Teru festival.
+Kalikamba Vinayaka Temple|T|Car Street|6 AM–2:30 PM, 5–8 PM||4.8|850|1111139291301999342|Ancient temple on the heritage street.
+Kudroli Bhagavathi Temple|T|Kudroli|4:30 AM–2 AM||4.7|1296|7492649363104398479|Carved temple with a lively annual festival.
+Urwa Mariamma Temple|T|Urwa|6 AM–2 PM, 4–9 PM||4.9|1714|4555783762930876161|Ancient temple to goddess Mariyamma.
+Maroli Suryanarayana Temple|T|Maroli|5 AM–1 PM, 5–8:30 PM||4.8|1737|14141514500249786328|About 1,200 years of history.
+Nandaneshwara Temple|T|Panambur|Check Google||4.7|657|12529108715073814971|Quiet Shiva temple near Panambur.
+St. Aloysius Chapel|C|Kodialbail|9:30 AM–1 PM, 2:30–5 PM (Mon shorter)||4.6|2830|4132963834055346082|Wall and ceiling frescos by Antonio Moscheni. Phone +91 824 244 9749.|https://staloysius.edu.in/
+Our Lady of Rosary Cathedral|C|Hampankatta|9 AM–5 PM (Sun from 6 AM)||4.6|544|15453920450715827319|Founded in 1568, with a dome inspired by St. Peter's.
+Milagres Church|C|Hampankatta|8:30 AM–5 PM (Mon–Sat)||4.7|1530|1237093928355733581|One of the oldest churches in the region.
+Infant Jesus Shrine|C|Maroli|5:30 AM–10 PM||4.9|3660|6305521000758773102|Peaceful shrine with an adoration chapel.
+St. Sebastian Church|C|Bendur|8:30 AM–5:30 PM||4.5|2849|14162636280129750842|Well-kept grounds and an active parish.
+St. Lawrence Church and Shrine|C|Bondel|8:30 AM–5:30 PM||4.5|1250|14074559003882150606|New and old church side by side.
+Holy Cross Church|C|Kulshekar|5:30 AM–6 PM||4.7|781|1980890331257749175|Historic church with notable architecture.
+Noor Masjid|M|Hampankatta|Prayer times||4.8|1614|9512707451460955006|Central mosque near Wenlock Hospital.
+Zeenath Baksh Juma Masjid|M|Bunder|Prayer times||4.7|861|1712772044384946011|One of the oldest mosques in India.
+Jamia Masjid Kudroli|M|Kudroli|4:30 AM–10:30 PM||4.8|388|950532149208200267|Clean grounds and a peaceful hall.
+Ullal Juma Masjid and Dargah|M|Ullal|Open 24 hours||4.7|6588|6443205215445264441|Minarets, golden domes and tilework.
+Idgah Masjid|M|Hampankatta|Prayer times||4.7|51|12550512562234575892|Calm mosque on the main road.
+Aloyseum (St. Aloysius Museum)|H|Hampankatta|9 AM–1 PM, 2–5 PM|Small admission fee|4.5|475|14087042383262172888|Old coins, cameras, a blue whale skeleton and Mangaluru's first car.
+Srimanthi Bai Memorial Government Museum|H|Bejai|10 AM–5:30 PM (closed Mon)|Small fee, parking ₹10 (reported)|4.2|475|8236190583923681550|Founded in 1865. Stone age tools, coins and manuscripts.
+Pandava Cave|H|Kadri|6 AM–7 PM|Free (verify)|4.0|268|1391359497208502923|Ancient caves linked to the Mahabharata.
+Kadri Rocks Art Gallery|H|Kadri|8 AM–6 PM (Sun to 5)|Free to browse|4.7|95|6730603842740820120|A 140-year-old Mangalorean house turned gallery.
+Kodialguthu Centre for Art & Culture|H|Kodialbail|11 AM–2 PM, 4–7 PM (Mon–Sat)||4.8|50|10455640492275542076|Local art in a traditional building.
+Father Muller Museum|H|Kankanady|Check Google||4.1|198|9941549948492127080|History of healing and the hospital's founder.
+Mahatma Gandhi Museum (Canara)|H|Alake|9:30 AM–5 PM (Sat to 1:30)||4.7|14|11525146336000766293|Natural history exhibits in Canara High School.
+Kalangann Konkani Heritage Centre|H|Shakti Nagar|9 AM–6 PM (Mon–Sat)||4.5|627|13434478013996612897|Konkani art, sculpture and culture.
+Pilikula Nisargadhama|P|Vamanjoor|9:30 AM–5:30 PM (Tue–Sun)|Verify; each section ticketed|4.3|4463|9848396696806063288|Zoo, planetarium, science centre, lake and heritage village.
+Pilikula Biological Park|P|Vamanjoor|10 AM–5 PM (Tue–Sun)|Ticketed (verify)|4.3|11762|16864514869135940202|Animal enclosures and boating inside Pilikula.
+Pilikula Artisans Village|P|Vamanjoor|9:30 AM–6 PM|Verify|4.3|265|15937308622207361770|Live pottery, handloom and wood carving.
+Kadri Park|P|Kadri|6 AM–8:30 PM|Free (verify)|4.3|4235|9860061478421362537|Toy train, jogging track and gardens.
+Kadri Park Musical Fountain|P|Kadri|5 AM–8:30 PM|Free|4.2|443|14218978607012575472|Evening water and laser show.
+Tagore Park|P|Lighthouse Hill|9 AM–12 PM, 4–8 PM|Verify|4.0|1453|3283445015734435633|Old lighthouse, library and a small maze.
+Mahatma Gandhi Park|P|Mannagudda|6–9 AM, 4–8 PM|Free (verify)|4.3|1916|17041398959527002441|Play areas and walking track.
+Gandhi Park|P|Town Hall|7 AM–7 PM|Free (verify)|4.3|523|344005333460348547|Green space near the clock tower.
+Tannirbhavi Tree Park|P|Sultan Battery side|10 AM–6 PM (Tue–Sun)|Entry fee|4.3|2235|12394386874877263544|Watch towers, a tree house and beach access.
+Sultan Bathery (Sultan Battery)|V|Boloor|9 AM–7:30 PM|Free; ferry extra|4.2|11063|2033439409926550955|Tipu Sultan's watchtower with river and sea views.
+Sunset Point, Bengre|V|Bengre|Open 24 hours|Free|4.4|506|15807896867721803150|Boat ride across, then sunset where river meets sea.
+Bolar Sea Face|V|Bolar|8 AM–8 PM|Free|4.4|617|2379480302983340585|Evening walk to the river mouth.
+Dambel River Side|V|Dambel|Open 24 hours|Free|4.4|458|9231351652772684911|Sunset and sunrise photos on the Netravati.
+Dakke Viewpoint (Old Port)|V|Bunder|Check Google|Free|4.1|176|15672825690319997451|Fish unloading at dawn and views of the old port.
+Sea Walk, Hosabettu|V|Hosabettu|Check Google|Free|4.6|25|13396254874977218832|Rock and tetrapod walkway for sunset.
+River Viewpoint, Kuloor|V|Kuloor|Check Google|Free|4.3|77|11199998512814131384|Riverside road, cool breeze, quiet evenings.
+Manasa Water Park|F|Pilikula|10:30 AM–5 PM|Ticketed (verify)|4.3|6252|12105549604204730872|Slides, wave pool and a Mangalorean restaurant.
+Blue Miracle Water Sports|F|Netravati backwaters|8 AM–7 PM|Verify|4.3|28|10498685054901138656|Water cycling and rides on the backwaters.
+Hampankatta Street and Market Road|F|City centre|9:30 AM–9 PM|Free to walk|4.2|215|15066206308003606162|Clothes, flowers, utensils and fried snacks.
+Dubai Market|F|Bunder|9 AM–8:50 PM (Sun to 8)|Free to walk|4.0|2438|14453331289659474846|Budget electronics, toys and gifts near Central Market.
+City Centre Mall|F|Hampankatta|10 AM–9:30 PM|Free|4.4|49464|14961797026438578532|About 150 stores, cinema and food court.
+Fiza by Nexus Mall|F|Pandeshwar|10 AM–10 PM|Free|4.4|29966|13828163758146486163|Five levels of shops and a big food court.
+Forum Mall|F|Pandeshwar|10 AM–10 PM|Free|4.6|1128|235512513021692696|Clean mall with a play area.
+Bharath Mall|F|Lalbagh|9:30 AM–10:30 PM|Free|4.0|16955|17975198035615228034|Older mall with a cinema and arcade.
+Vertex Lounge Flea Market|F|Mannagudda|10 AM–9 PM|Free|4.3|301|8021466429598200517|Pop-up shops, food events and live music.`;
+const P=D.split("\n").map((l,i)=>{const a=l.split("|");return{i,n:a[0],c:a[1],a:a[2],h:a[3]||"Check Google",p:a[4]||FREE[a[1]],r:+a[5]||0,k:+a[6]||0,id:a[7],t:a[8],w:a[9]}});
+// Optional: put real photo URLs here once the site is on your own host: IMG["Panambur Beach"]="img/panambur.jpg"
+const IMG={};
+const ART={B:'<circle cx="250" cy="34" r="16" fill="#f5b73f"/><path d="M0 70 Q30 56 60 70 T120 70 T180 70 T240 70 T300 70 V104 H0Z" fill="#0e5566"/><path d="M0 86 Q30 74 60 86 T120 86 T180 86 T240 86 T300 86 V104 H0Z" fill="#58b9c6" opacity=".7"/>',
+T:'<path d="M100 104 V60 L150 20 L200 60 V104Z" fill="#b4492f"/><path d="M120 104 V70 H180 V104Z" fill="#f0a020"/><rect x="144" y="8" width="12" height="14" fill="#f0a020"/>',
+C:'<path d="M110 104 V50 Q150 10 190 50 V104Z" fill="#e8dcc8"/><path d="M135 104 V66 Q150 48 165 66 V104Z" fill="#7a5a8a"/><path d="M150 4 V24 M142 11 H158" stroke="#fff" stroke-width="3"/>',
+M:'<path d="M110 104 V62 Q150 14 190 62 V104Z" fill="#2f8a73"/><rect x="82" y="30" width="12" height="74" fill="#e8dcc8"/><rect x="206" y="30" width="12" height="74" fill="#e8dcc8"/><circle cx="150" cy="16" r="4" fill="#f0a020"/>',
+H:'<path d="M90 40 L150 14 L210 40Z" fill="#8a6a4a"/><g fill="#e8dcc8"><rect x="100" y="44" width="14" height="50"/><rect x="132" y="44" width="14" height="50"/><rect x="164" y="44" width="14" height="50"/><rect x="190" y="44" width="14" height="50"/></g><rect x="90" y="94" width="120" height="10" fill="#8a6a4a"/>',
+P:'<g fill="#2f6b4f"><circle cx="70" cy="56" r="26"/><circle cx="150" cy="46" r="32"/><circle cx="230" cy="58" r="24"/></g><g fill="#6b4a2a"><rect x="67" y="70" width="6" height="34"/><rect x="146" y="70" width="8" height="34"/><rect x="227" y="72" width="6" height="32"/></g>',
+V:'<rect x="138" y="30" width="24" height="74" fill="#fbfdfc"/><rect x="138" y="52" width="24" height="10" fill="#c0392b"/><path d="M134 30 H166 L150 12Z" fill="#c0392b"/><path d="M0 90 Q40 80 80 90 T160 90 T240 90 T300 90 V104 H0Z" fill="#0e5566"/>',
+F:'<path d="M70 36 H230 L216 60 H84Z" fill="#c0392b"/><path d="M84 60 H216 V104 H84Z" fill="#f0a020"/><rect x="140" y="72" width="20" height="32" fill="#7a3a1a"/><path d="M70 36 L84 60 M110 36 L120 60 M150 36 V60 M190 36 L180 60 M230 36 L216 60" stroke="#fff" stroke-width="3" opacity=".6"/>'};
+const BG={B:["#8fd3dd","#2a8aa0"],T:["#ffd48a","#e08a3a"],C:["#cbbbe0","#7c6a9a"],M:["#a9e0cc","#3c9a80"],H:["#e8d3a8","#b8935a"],P:["#bfe3a8","#5d9a62"],V:["#ffc6a0","#e8795a"],F:["#ffe0a0","#d89a40"]};
+const slots=[["m","Morning"],["a","Afternoon"],["s","Sunset"]];
+let cat="All",slot="",q="",so="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(){
+ $("slots").innerHTML=slots.map(s=>`<button aria-pressed="${slot==s[0]}" data-s="${s[0]}">${s[1]}</button>`).join("");
+ $("cats").innerHTML=["All",...Object.keys(CN)].map(k=>`<button aria-pressed="${cat==k}" data-c="${k}">${k=="All"?"All":CN[k]}</button>`).join("");
+}
+function art(p){
+ if(IMG[p.n])return `<img src="${esc(IMG[p.n])}" alt="${esc(p.n)}" loading="lazy">`;
+ const g=BG[p.c];
+ return `<svg viewBox="0 0 300 104" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(CN[p.c])} illustration"><defs><linearGradient id="g${p.c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><rect width="300" height="104" fill="url(#g${p.c})"/>${ART[p.c]}</svg>`;
+}
+function render(){
+ let L=P.filter(p=>(cat=="All"||p.c==cat)&&(p.n+" "+p.a).toLowerCase().includes(q));
+ if(so=="r")L=[...L].sort((a,b)=>b.r-a.r||b.k-a.k);
+ if(so=="n")L=[...L].sort((a,b)=>b.k-a.k);
+ $("count").textContent=L.length+" places"+(slot?" · outlined ones suit your time":"");
+ $("grid").innerHTML=L.map(p=>{
+  const b=slot&&BEST[p.c]==slot,cls=(b?" best":"")+(slot&&!b?" dim":"");
+  const gm=p.id?`https://maps.google.com/maps?cid=${p.id}`:`https://www.google.com/maps/search/${encodeURIComponent(p.n+" Mangaluru")}`;
+  const off=p.w?`<a href="${p.w}" target="_blank" rel="noopener">Official website</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent(p.n+" Mangaluru official website")}" target="_blank" rel="noopener">Find official site</a>`;
+  const g=p.r?`<span class="g"><b>★ ${p.r.toFixed(1)}</b> Google · ${p.k.toLocaleString("en-IN")} reviews</span>`:`<span class="g">Google rating: see Maps</span>`;
+  return `<article class="${cls.trim()}"><div class="ph">${art(p)}</div><div class="in"><h2>${esc(p.n)}</h2><p class="area">${esc(CN[p.c])} · ${esc(p.a)}</p>${g}
+  <dl><dt>Timing</dt><dd>${esc(p.h)}</dd><dt>Price</dt><dd>${esc(p.p)}</dd></dl><p class="note">${esc(p.t||"")}</p>
+  <div class="lk"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a>${off}</div></div></article>`}).join("")||"<p>No match. Try another word or category.</p>";
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.s!==undefined){slot=slot==t.dataset.s?"":t.dataset.s}
+ else if(t.dataset.c!==undefined){cat=t.dataset.c}else return;
+ chips();render()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("so").addEventListener("change",e=>{so=e.target.value;render()});
+chips();render();
+</script>
+</body>
+</html>
